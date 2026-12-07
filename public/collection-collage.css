@@ -1,0 +1,308 @@
+.collection-eve-collage {
+  --eve-panel-edge: #a991986e;
+  --eve-matte: #111320;
+  --eve-wash: linear-gradient(0deg, #100f1ad9, #1416241a 40%, #13132219),
+    radial-gradient(ellipse at center, #18152475, transparent 72%);
+  --eve-print: saturate(.82) brightness(.79);
+  --eve-cutout-shadow: #080810c9;
+  --eve-string: #f3e4d1ba;
+  --eve-string-shadow: #14121f99;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  --eve-stage-height: clamp(172px, 20vw, 290px);
+  height: var(--eve-stage-height);
+  border-bottom: 1px solid var(--eve-panel-edge);
+  background: var(--eve-matte);
+}
+:root[data-theme="day"] .collection-eve-collage {
+  --eve-panel-edge: #f8ddbc9e;
+  --eve-matte: #b98d77;
+  --eve-wash: linear-gradient(0deg, #72504e78, #ffd4a712 44%, #fff1d519),
+    radial-gradient(ellipse at center, #ead1a92b, transparent 70%);
+  --eve-print: saturate(.85) sepia(.13) brightness(.98);
+  --eve-cutout-shadow: #351b22aa;
+  --eve-string: #4e34468a;
+  --eve-string-shadow: #ffebd4b8;
+}
+.collection-eve-collage::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: var(--eve-wash);
+}
+.collection-eve-frames {
+  position: absolute;
+  inset: 0 -4%;
+  display: grid;
+  grid-template-columns: 1.02fr 1fr 1.05fr 1.05fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 2px;
+  background: var(--eve-panel-edge);
+  transform: skewX(-10deg);
+}
+.collection-eve-frames > div {min-width: 0; overflow: hidden}
+.collection-eve-frames img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--eve-focus, center);
+  filter: var(--eve-print);
+  transform: skewX(10deg) scale(1.17);
+}
+.collection-eve-frames > :nth-child(1) {--eve-focus: 64% 43%}
+.collection-eve-frames > :nth-child(2) {--eve-focus: 55% 38%}
+.collection-eve-frames > :nth-child(3) {--eve-focus: 50% 50%}
+.collection-eve-frames > :nth-child(3) img {transform: skewX(10deg) scale(1.38)}
+.collection-eve-frames > :nth-child(4) {--eve-focus: 51% 47%}
+.collection-theatre-puppet {
+  --theatre-lift: clamp(10px, 1.5vw, 20px);
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  inset-inline: 0;
+  width: clamp(244px, 41vw, 620px);
+  max-width: 95%;
+  margin-inline: auto;
+  pointer-events: none;
+}
+.collection-theatre-puppet::before,
+.collection-theatre-puppet::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: calc(var(--eve-stage-height) + var(--theatre-lift));
+  background: var(--eve-string);
+  box-shadow: 1px 0 var(--eve-string-shadow);
+}
+.collection-theatre-puppet::before {left: 29%; bottom: 67%}
+.collection-theatre-puppet::after {left: 73%; bottom: 91%}
+.collection-paper-theatre {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 7px 9px var(--eve-cutout-shadow));
+}
+.collection-eve-puppet {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  width: var(--puppet-width);
+  pointer-events: none;
+  transform-origin: var(--puppet-pin) 0;
+}
+.collection-eve-puppet::before,
+.collection-eve-puppet::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: calc(var(--puppet-width) * var(--puppet-head));
+  left: var(--puppet-pin);
+  width: 1px;
+  background: var(--eve-string);
+  box-shadow: 1px 0 var(--eve-string-shadow);
+  transform-origin: top;
+}
+.collection-eve-puppet::after {
+  left: calc(var(--puppet-pin) + 11%);
+  opacity: .64;
+  transform: rotate(3deg);
+}
+.collection-eve-character {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 7px 9px var(--eve-cutout-shadow));
+  transform: rotate(var(--puppet-pose));
+}
+.collection-eve-puppet-left {
+  --puppet-width: clamp(61px, 10vw, 140px);
+  --puppet-pin: 51%;
+  --puppet-head: .84;
+  --puppet-pose: -12deg;
+  --puppet-tug: -7deg;
+  --puppet-release: 5deg;
+  --puppet-settle: -2deg;
+  --puppet-delay: .2s;
+  bottom: 11%;
+  left: 10%;
+}
+.collection-eve-puppet-right {
+  --puppet-width: clamp(65px, 13vw, 170px);
+  --puppet-pin: 37%;
+  --puppet-head: .86;
+  --puppet-pose: 9deg;
+  --puppet-tug: 6deg;
+  --puppet-release: -4deg;
+  --puppet-settle: 1.5deg;
+  --puppet-delay: .9s;
+  right: 8%;
+  bottom: 17%;
+}
+.collection-eve-collage[data-motion="playing"] .collection-theatre-puppet {
+  animation: collection-theatre-lift 8s ease-in-out infinite;
+}
+.collection-eve-collage[data-motion="playing"] .collection-eve-puppet {
+  animation: collection-puppet-sway 8s ease-in-out var(--puppet-delay) infinite;
+}
+@keyframes collection-theatre-lift {
+  0%, 54%, 100% {transform: translateY(0)}
+  26% {transform: translateY(calc(0px - var(--theatre-lift)))}
+  78% {transform: translateY(calc(-.4 * var(--theatre-lift)))}
+}
+@keyframes collection-puppet-sway {
+  0%, 100% {transform: rotate(0deg)}
+  22% {transform: rotate(var(--puppet-tug))}
+  49% {transform: rotate(var(--puppet-release))}
+  77% {transform: rotate(var(--puppet-settle))}
+}
+@media (max-width: 600px) {
+  .collection-eve-frames {inset-inline: -8%; grid-template-columns: 1fr .8fr 1fr 1fr}
+  .collection-eve-puppet-left {left: 3%; bottom: 18%}
+  .collection-eve-puppet-right {right: 3%; bottom: 30%}
+}
+
+/* The scrapbook below the Eve banner. */
+.collection-paper-wall {
+  --scrap-ink: #2d2923;
+  --scrap-paper: #f2e6ce;
+  --scrap-board: #312939;
+  --scrap-contrast: #f6e7d5;
+  --scrap-shadow: #140e18;
+  color: var(--scrap-contrast);
+  background: radial-gradient(circle, #ffffff18 .55px, transparent .8px) 0 0 / 6px 6px,
+    var(--scrap-board);
+}
+
+:root[data-theme="day"] .collection-paper-wall {
+  --scrap-contrast: var(--ink);
+  --scrap-shadow: #635047;
+  background: none;
+}
+
+:root[data-theme="dusk"] .collection-eve-collage {
+  --eve-panel-edge: #b4776c81;
+  --eve-matte: #4f343e;
+  --eve-wash: linear-gradient(0deg, #442338da, #ad65492c 54%, #d6895336),
+    radial-gradient(ellipse at center, #512d3c16, #32253970 85%);
+  --eve-print: sepia(.35) saturate(.93) brightness(.91);
+  --eve-cutout-shadow: #301c2cd9;
+  --eve-string: #eac7aa;
+}
+
+:root[data-theme="dusk"] .collection-paper-wall {
+  --scrap-paper: #ecd7b9;
+  --scrap-board: #49303d;
+  --scrap-contrast: #ffe8d4;
+  --scrap-shadow: #2b1b29;
+}
+
+.collection-paper-wall .toolbar { margin-block-end: 22px; }
+.collection-paper-wall .search,
+.collection-paper-wall .filter,
+.collection-paper-wall .outline {
+  border: 1px solid var(--scrap-ink);
+  border-radius: 1px;
+  box-shadow: 2px 2px 0 var(--scrap-shadow);
+  background: #f3e6cc;
+  color: var(--scrap-ink);
+}
+.collection-paper-wall .search :is(span, input),
+.collection-paper-wall .search input::placeholder { color: #52483d; }
+.collection-paper-wall .filter[aria-pressed="true"] { background: #d48670; color: #251915; }
+.collection-paper-wall :is(.collection-status, .pagination) { color: var(--scrap-contrast); }
+.collection-paper-wall .cards { gap: clamp(19px, 3.2vw, 42px) clamp(15px, 2.5vw, 32px); padding: 7px 5px 10px; }
+.collection-paper-wall .card {
+  --scrap-turn: -1.3deg;
+  --scrap-tab: #e69d76;
+  --scrap-under: #b65351;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  margin-block-start: 4px;
+  border: 1px solid transparent;
+  border-radius: 1px;
+  background: transparent;
+  color: var(--scrap-ink);
+  box-shadow: none;
+  transform: rotate(var(--scrap-turn));
+  transition: z-index 0s .32s;
+}
+.collection-paper-wall .card:nth-child(3n+2) { --scrap-turn: 1deg; --scrap-under: #358b9a; --scrap-tab: #94c4bf; margin-block-start: 13px; }
+.collection-paper-wall .card:nth-child(3n) { --scrap-turn: -.6deg; --scrap-under: #ad7441; --scrap-tab: #e9bd75; }
+.collection-paper-wall .card::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  top: -7px;
+  left: 26%;
+  width: 29%;
+  height: 18px;
+  transform: rotate(-6deg);
+  transform-origin: 35% 0;
+  transition: transform .32s cubic-bezier(.28,.76,.28,1), opacity .25s;
+  background: repeating-linear-gradient(90deg, transparent 0 4px, #fff3 4px 7px), var(--scrap-tab);
+  clip-path: polygon(0 9%, 100% 0, 96% 29%, 100% 47%, 96% 70%, 100% 98%, 2% 100%, 5% 72%, 0 51%, 3% 24%);
+}
+.collection-paper-wall .card-image {
+  width: auto;
+  aspect-ratio: 1.74;
+  margin: 11px 11px 0;
+  background: #ab9073;
+  clip-path: polygon(0 0, 100% 0, 100% 98%, 91% 97%, 83% 100%, 76% 97%, 65% 99%, 56% 97%, 43% 100%, 34% 97%, 24% 99%, 16% 97%, 6% 100%, 0 98%);
+}
+.collection-paper-wall .card-copy { padding: 11px 13px 16px; }
+.collection-paper-wall .card-meta { color: #605448; font: .73rem/1.4 Consolas, var(--sans); }
+.collection-paper-wall .card-category { padding: 2px 5px; background: var(--scrap-tab); color: #2d211c; font-weight: 700; }
+.collection-paper-wall .card-copy h3 { font: 400 clamp(1.07rem, 1.9vw, 1.43rem)/1.25 var(--sans); }
+.collection-paper-wall .card-copy p { color: #52483e; }
+.collection-paper-wall .card-hit img { transform: none; }
+.collection-paper-wall .card-hit:focus-visible { outline: 2px solid #79403f; outline-offset: -3px; }
+
+.collection-paper-wall .card::after {
+  content: "";
+  position: absolute;
+  inset: 5px -7px -8px 5px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--scrap-under);
+  box-shadow: -3px -3px 0 var(--scrap-shadow);
+}
+.collection-paper-wall .card-paper {
+  flex: 1;
+  border: 1px solid var(--scrap-ink);
+  background: radial-gradient(circle, #745e411c .5px, transparent 1px) 0 0 / 5px 7px, var(--scrap-paper);
+  transform: perspective(750px) translateY(0) rotateX(0deg) rotateZ(0deg);
+  transform-origin: 45% 5%;
+  transition: transform .32s cubic-bezier(.34,.8,.42,1.09), box-shadow .27s ease-out;
+}
+.collection-paper-wall .card:is([data-peeled], :has(.card-hit:focus-visible)) {
+  border-color: transparent;
+  z-index: 2;
+  transition-delay: 0s;
+}
+.collection-paper-wall .card[data-peeled] .card-paper,
+.collection-paper-wall .card-hit:focus-visible .card-paper {
+  transform: perspective(750px) translateY(-21px) rotateX(19deg) rotateZ(2deg);
+  box-shadow: 5px 26px 26px #180f21ab, 2px 6px 6px #180f216c;
+}
+.collection-paper-wall .card:is([data-peeled], :has(.card-hit:focus-visible))::before {
+  transform: translateY(-4px) rotate(-15deg) skewX(-9deg);
+  opacity: .78;
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection-paper-wall .card-paper { transition-duration: .18s; }
+  .collection-paper-wall .card[data-peeled] .card-paper,
+  .collection-paper-wall .card-hit:focus-visible .card-paper { transform: translateY(-12px) rotate(.8deg); }
+}
+@media (max-width: 490px) {
+  .collection-paper-wall .card:nth-child(n) { margin-block-start: 3px; }
+}
